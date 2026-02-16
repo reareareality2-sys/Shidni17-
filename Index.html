@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun Ayang 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #a18cd1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 25px;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+}
+
+h1 {
+    font-size: 22px;
+    min-height: 120px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    background: white;
+    color: #ff4e8a;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio id="bgMusic" loop autoplay>
+  <source src="nothing_gonna_change_my_love_for_you.mp3" type="audio/mpeg">
+  Browser kamu tidak mendukung audio.
+</audio>
+
+<div class="container">
+    <h1 id="typing"></h1>
+    <button onclick="tampilkanPesan()">Klik Aku 💕</button>
+</div>
+
+<script>
+// ===== Pesan Ulang Tahun =====
+let pesan = `Selamat ulang tahun ayang ❤️❤️ (Shidni Saqrah Hamidah) yang ke-24
+SEMOGA PANJANG UMUR SEHAT SELALU
+,JANGAN SAKIT SAKIT LAGI YAAA
+ASYIKKK MAKIN TUA NIHHHH!!!~ <3, KARENA SEKARANG UDAH TUA JADI HARUS MAKIN SABAR YA NANGGEPIN AKU NYA MWEEHEHEHEHE ^~^🥳🥳🥳🥳🥳🎉🎉🎉🎉. TERIMAKASIH KARENA TELAH HADIR DI HIDUP AKU DI UJUNG PENCARIAN PASANGAN HIDUP KU YAAA CANTIKK, BUAT AKU DI TAHUN INI BAHKAN TAHUN-TAHUN SEBELUMNYA, KAMU ADALAH HADIAH TERBAIK YANG PERNAH AKU TERIMA DAN MILIKI!!! LOVE YOUUUU❤️❤️❤️❤️❤️!!!.•TERTANDA Purbaya Hidayat Aripin ^_<`;
+
+// Efek ketikan
+let i = 0;
+function tampilkanPesan() {
+    document.getElementById("typing").innerHTML = "";
+    i = 0;
+    ketik();
+}
+
+function ketik() {
+    if (i < pesan.length) {
+        document.getElementById("typing").innerHTML += pesan.charAt(i);
+        i++;
+        setTimeout(ketik, 50);
+    }
+}
+
+// Animasi hati jatuh
+function buatHati() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 4000);
+}
+
+setInterval(buatHati, 400);
+
+// Getar tombol (Android)
+const tombol = document.querySelector("button");
+tombol.addEventListener("click", () => {
+    if (navigator.vibrate) navigator.vibrate(150);
+});
+</script>
+
+</body>
+</html>
